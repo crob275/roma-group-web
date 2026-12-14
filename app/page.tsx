@@ -1,69 +1,202 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
+import { Play, CheckCircle2, ArrowRight } from "lucide-react";
+import { LetrasAnimadas, PalabrasRotativas } from "@/components/TextoAnimado";
+import RutaAprendizaje from "@/components/RutaAprendizaje";
+import ModalVideo from "@/components/ModalVideo";
+import { Curso } from "@/data/cursos";
+
+const VIDEO_TRAILER: Curso = {
+  id: "trailer",
+  titulo: "Bienvenida a Roma Group Academy",
+  descripcion:
+    "Conoce nuestra metodología práctica de agencia para editar videos y fotografías profesionales.",
+  duracion: "01:45",
+  clases: 1,
+  herramienta: "Tráiler Oficial",
+  videoPreview: "/videos/trailer-roma.mp4",
+};
 
 export default function Home() {
+  const [cursoSeleccionado, setCursoSeleccionado] = useState<Curso | null>(
+    null
+  );
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <div className="min-h-screen bg-[#0E0524] text-white selection:bg-[#6B2CF5] selection:text-white">
+      {/* Navbar fija */}
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0E0524]/80 backdrop-blur-lg">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <div className="flex items-center gap-3">
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src="/images/706020642_962183256788323_4738050195120567268_n.jpg"
+              alt="Logo Roma Group"
+              width={44}
+              height={44}
+              className="rounded-xl ring-1 ring-white/20"
+              priority
             />
-            Deploy Now
-          </a>
+            <div>
+              <span className="block text-base font-extrabold tracking-wide leading-none">
+                ROMA GROUP
+              </span>
+              <span className="text-[11px] tracking-widest text-purple-300 uppercase">
+                Academia Audiovisual
+              </span>
+            </div>
+          </div>
+
+          <nav className="hidden items-center gap-8 text-sm font-medium text-purple-200 md:flex">
+            <a href="#ruta" className="transition hover:text-white">
+              Ruta de aprendizaje
+            </a>
+            <button
+              onClick={() => setCursoSeleccionado(VIDEO_TRAILER)}
+              className="transition hover:text-white cursor-pointer"
+            >
+              Ver tráiler
+            </button>
+          </nav>
+
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#ruta"
+            className="rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-[#2E1065] transition hover:bg-purple-100"
           >
-            Documentation
+            Empezar ahora
           </a>
         </div>
-      </main>
+      </header>
+
+      {/* Hero estilo Crehana con paleta Roma Group */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#6B2CF5]/30 via-[#2B1068]/40 to-[#0E0524] pt-6 pb-16 md:pt-8 md:pb-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2">
+          {/* Columna izquierda: Animación de letras y propuesta */}
+          <div>
+            <span className="inline-block rounded-full border border-[#A855F7]/40 bg-[#6B2CF5]/25 px-4 py-1 text-xs font-bold tracking-widest text-[#E9D5FF] uppercase">
+              Agencia de Publicidad &amp; Academia
+            </span>
+
+            <h1 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.1]">
+              <LetrasAnimadas texto="Domina la creación de" />
+              <br />
+              <PalabrasRotativas />
+            </h1>
+
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-purple-100/90 md:text-lg">
+              Aprende con proyectos reales de agencia. Desde tus primeros cortes
+              y retoques hasta campañas publicitarias completas con certificación
+              de <strong>Roma Group</strong>.
+            </p>
+
+            {/* Botones principales */}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="#ruta"
+                className="inline-flex items-center gap-2 rounded-full bg-[#6B2CF5] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#6B2CF5]/40 transition hover:scale-105 hover:bg-[#7C3AED]"
+              >
+                Explorar ruta de aprendizaje
+                <ArrowRight className="h-4 w-4" />
+              </a>
+
+              <button
+                onClick={() => setCursoSeleccionado(VIDEO_TRAILER)}
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/15 cursor-pointer"
+              >
+                <Play className="h-4 w-4 fill-current text-[#C084FC]" />
+                Ver clase muestra
+              </button>
+            </div>
+
+            {/* Beneficios rápidos */}
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-purple-200">
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-[#A855F7]" />
+                100% práctico
+              </span>
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-[#A855F7]" />
+                Archivos editables incluidos
+              </span>
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-[#A855F7]" />
+                Certificado Roma Group
+              </span>
+            </div>
+          </div>
+
+          {/* Columna derecha: Tarjeta interactiva de video de prueba */}
+          <div className="relative">
+            <div
+              onClick={() => setCursoSeleccionado(VIDEO_TRAILER)}
+              className="group relative aspect-video w-full cursor-pointer overflow-hidden rounded-3xl border border-[#8B5CF6]/50 bg-gradient-to-br from-[#6B2CF5] via-[#4318A8] to-[#1E0B4B] shadow-2xl shadow-[#6B2CF5]/30"
+            >
+              {/* Fondo visual con el logo de Roma Group */}
+              <Image
+                src="/images/706020642_962183256788323_4738050195120567268_n.jpg"
+                alt="Vista previa de clase Roma Group"
+                fill
+                className="object-cover opacity-80 transition duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E0524] via-[#0E0524]/30 to-transparent" />
+
+              {/* Botón Play central */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white text-[#4318A8] shadow-2xl transition duration-300 group-hover:scale-110">
+                  <Play className="ml-1 h-8 w-8 fill-current" />
+                </div>
+              </div>
+
+              {/* Etiqueta inferior */}
+              <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between rounded-2xl border border-white/15 bg-[#0E0524]/75 px-4 py-3 backdrop-blur-md">
+                <div>
+                  <p className="text-xs font-bold text-[#C084FC] uppercase">
+                    Video de prueba
+                  </p>
+                  <p className="text-sm font-bold text-white">
+                    Mira cómo editamos una campaña real
+                  </p>
+                </div>
+                <span className="rounded-lg bg-[#6B2CF5] px-2.5 py-1 text-xs font-bold">
+                  01:45
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Ruta de Aprendizaje */}
+      <RutaAprendizaje onVerVideo={(curso) => setCursoSeleccionado(curso)} />
+
+      {/* Banner final de inscripción */}
+      <section className="mx-auto max-w-6xl px-6 pb-24">
+        <div className="rounded-3xl bg-gradient-to-r from-[#6B2CF5] via-[#4318A8] to-[#2B1068] p-10 text-center shadow-2xl md:p-14">
+          <h2 className="text-3xl font-extrabold text-white md:text-4xl">
+            ¿Listo para editar como agencia?
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-purple-100">
+            Escríbenos y te ayudamos a elegir el nivel ideal según tu
+            experiencia en video o fotografía.
+          </p>
+          <a
+            href="https://wa.me/51999999999?text=Hola%20Roma%20Group,%20quiero%20informaci%C3%B3n%20sobre%20las%20rutas%20de%20edici%C3%B3n"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-extrabold text-[#2E1065] shadow-lg transition hover:scale-105 hover:bg-purple-100"
+          >
+            Inscribirme por WhatsApp
+            <ArrowRight className="h-5 w-5" />
+          </a>
+        </div>
+      </section>
+
+      {/* Modal de Reproducción de Video */}
+      <ModalVideo
+        curso={cursoSeleccionado}
+        onClose={() => setCursoSeleccionado(null)}
+      />
     </div>
   );
 }
