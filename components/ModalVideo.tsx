@@ -80,7 +80,7 @@ export default function ModalVideo({ curso, onClose }: ModalVideoProps) {
         <div className="flex flex-col items-start justify-between gap-4 px-6 py-4 sm:flex-row sm:items-center">
           <p className="text-sm text-purple-200">{curso.descripcion}</p>
           <a
-            href={`https://wa.me/51999999999?text=Hola%20Roma%20Group,%20vi%20la%20clase%20de%20prueba%20de%20${encodeURIComponent(
+            href={`https://wa.me/51935757043?text=Hola%20Roma%20Group,%20vi%20la%20clase%20de%20prueba%20de%20${encodeURIComponent(
               curso.titulo
             )}%20y%20quiero%20inscribirme`}
             target="_blank"
