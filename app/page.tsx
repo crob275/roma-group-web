@@ -6,7 +6,10 @@ import { CheckCircle2 } from "lucide-react";
 import { LetrasAnimadas, PalabrasRotativas } from "@/components/TextoAnimado";
 
 const WHATSAPP_URL =
-  "https://wa.me/51935757043?text=Hola%20Roma%20Group,%20quiero%20informaci%C3%B3n%20sobre%20las%20rutas%20de%20edici%C3%B3n";
+  "https://chat.whatsapp.com/HVsG09eonOG1NUSHnHSm4R?s=cl&p=a&iam=2";
+
+const PLATAFORMA_URL =
+  "https://www.skool.com/disenadores-emprendedores-7342/about";
 
 const BENEFICIOS = [
   "Clases 100% prácticas",
@@ -45,7 +48,9 @@ export default function Home() {
           </div>
 
           <a
-            href="#inscripcion"
+            href={PLATAFORMA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="shrink-0 rounded-full bg-white px-6 py-2 text-sm font-extrabold text-[#1E0B4B] shadow-md transition hover:scale-105 hover:bg-purple-100"
           >
             Plataforma
@@ -163,7 +168,9 @@ export default function Home() {
         {/* Botones principales apilados con animación CTA */}
         <div className="mt-6 flex flex-col items-center gap-4">
           <motion.a
-            href="#inscripcion"
+            href={PLATAFORMA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             animate={{ scale: [1, 1.035, 1] }}
             transition={{
               duration: 2.2,
@@ -271,7 +278,7 @@ export default function Home() {
             acceso directo con nuestro docente.
           </p>
           <motion.a
-            href={WHATSAPP_URL}
+            href={PLATAFORMA_URL}
             target="_blank"
             rel="noopener noreferrer"
             animate={{ scale: [1, 1.035, 1] }}
