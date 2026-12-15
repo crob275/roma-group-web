@@ -45,11 +45,9 @@ export function LetrasAnimadas({ texto, className = "" }: LetrasAnimadasProps) {
 }
 
 const ESPECIALIDADES = [
-  "Flyer",
-  "Videos Virales",
-  "Fotos Publicitarias",
-  "Colorización Cine",
-  "Reels de Impacto",
+  "Video + IA",
+  "Facebook ads",
+  "Motion Flyer",
 ];
 
 export function PalabrasRotativas() {
