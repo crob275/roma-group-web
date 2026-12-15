@@ -45,6 +45,7 @@ export function LetrasAnimadas({ texto, className = "" }: LetrasAnimadasProps) {
 }
 
 const ESPECIALIDADES = [
+  "Flyer",
   "Videos Virales",
   "Fotos Publicitarias",
   "Colorización Cine",
