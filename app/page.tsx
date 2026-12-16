@@ -34,12 +34,12 @@ export default function Home() {
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0B031F]/85 backdrop-blur-lg">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 py-3 lg:max-w-6xl lg:px-8">
           <div className="flex flex-col">
-            <div className="relative h-12 w-36 overflow-hidden sm:h-14 sm:w-44">
+            <div className="relative h-14 w-44 overflow-hidden sm:h-16 sm:w-52">
               <Image
                 src="/icons/roma-group.png"
                 alt="ROMA GROUP"
                 fill
-                className="object-contain object-left scale-[1.55] origin-left mix-blend-screen"
+                className="object-contain object-left scale-[1.75] origin-left mix-blend-screen"
                 priority
               />
             </div>
@@ -82,66 +82,66 @@ export default function Home() {
 
           {/* Logos de herramientas */}
           <div className="mt-6 flex items-center justify-center gap-3 sm:gap-4 lg:col-span-6 lg:col-start-7 lg:row-start-4 lg:mt-6">
-          <div
-            title="Adobe Photoshop"
-            className="relative h-12 w-12 overflow-hidden rounded-xl bg-white shadow-lg transition hover:scale-110 sm:h-14 sm:w-14"
-          >
-            <Image
-              src="/icons/ps.png"
-              alt="Adobe Photoshop"
-              fill
-              className="object-cover scale-[1.35]"
-            />
-          </div>
+            <div
+              title="Adobe Photoshop"
+              className="relative h-14 w-14 overflow-hidden rounded-2xl shadow-lg ring-1 ring-white/15 transition hover:scale-110 sm:h-16 sm:w-16"
+            >
+              <Image
+                src="/icons/ps.png"
+                alt="Adobe Photoshop"
+                fill
+                className="object-cover scale-[1.72]"
+              />
+            </div>
 
-          <div
-            title="Adobe After Effects"
-            className="relative h-12 w-12 overflow-hidden rounded-xl bg-white shadow-lg transition hover:scale-110 sm:h-14 sm:w-14"
-          >
-            <Image
-              src="/icons/ae.png"
-              alt="Adobe After Effects"
-              fill
-              className="object-cover scale-[1.35]"
-            />
-          </div>
+            <div
+              title="Adobe After Effects"
+              className="relative h-14 w-14 overflow-hidden rounded-2xl shadow-lg ring-1 ring-white/15 transition hover:scale-110 sm:h-16 sm:w-16"
+            >
+              <Image
+                src="/icons/ae.png"
+                alt="Adobe After Effects"
+                fill
+                className="object-cover scale-[1.72]"
+              />
+            </div>
 
-          <div
-            title="Adobe Premiere Pro"
-            className="relative h-12 w-12 overflow-hidden rounded-xl bg-white shadow-lg transition hover:scale-110 sm:h-14 sm:w-14"
-          >
-            <Image
-              src="/icons/pr.png"
-              alt="Adobe Premiere Pro"
-              fill
-              className="object-cover scale-[1.35]"
-            />
-          </div>
+            <div
+              title="Adobe Premiere Pro"
+              className="relative h-14 w-14 overflow-hidden rounded-2xl shadow-lg ring-1 ring-white/15 transition hover:scale-110 sm:h-16 sm:w-16"
+            >
+              <Image
+                src="/icons/pr.png"
+                alt="Adobe Premiere Pro"
+                fill
+                className="object-cover scale-[1.72]"
+              />
+            </div>
 
-          <div
-            title="Inteligencia Artificial"
-            className="relative h-12 w-12 overflow-hidden rounded-xl bg-white shadow-lg transition hover:scale-110 sm:h-14 sm:w-14"
-          >
-            <Image
-              src="/icons/ai.png"
-              alt="Inteligencia Artificial"
-              fill
-              className="object-cover scale-[1.15]"
-            />
-          </div>
+            <div
+              title="Inteligencia Artificial"
+              className="relative h-14 w-14 overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-white/15 transition hover:scale-110 sm:h-16 sm:w-16"
+            >
+              <Image
+                src="/icons/ai.png"
+                alt="Inteligencia Artificial"
+                fill
+                className="object-cover scale-[1.22]"
+              />
+            </div>
 
-          <div
-            title="Meta Ads"
-            className="relative h-12 w-12 overflow-hidden rounded-xl bg-white shadow-lg transition hover:scale-110 sm:h-14 sm:w-14"
-          >
-            <Image
-              src="/icons/meta.png"
-              alt="Meta Ads"
-              fill
-              className="object-cover scale-[1.2]"
-            />
+            <div
+              title="Meta Ads"
+              className="relative h-14 w-14 overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-white/15 transition hover:scale-110 sm:h-16 sm:w-16"
+            >
+              <Image
+                src="/icons/meta.png"
+                alt="Meta Ads"
+                fill
+                className="object-cover scale-[1.28]"
+              />
+            </div>
           </div>
-        </div>
 
         {/* Descripción */}
         <p className="mt-5 text-center text-sm leading-relaxed text-purple-100/90 sm:text-base lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:mt-5 lg:text-left lg:text-lg">
@@ -204,7 +204,7 @@ export default function Home() {
           {/* Recuadro de Clase Gratuita */}
           <div className="relative mt-12 rounded-3xl border-2 border-white/85 px-6 pt-9 pb-6 sm:px-8 lg:col-span-7 lg:mt-0 lg:px-10 lg:py-9">
             <span className="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#130633] px-4 text-2xl font-black text-white sm:text-3xl">
-              Sábado 19 de Dic
+              Sábado 26 de Dic
             </span>
 
             <p className="text-2xl font-extrabold text-white sm:text-3xl">
@@ -259,7 +259,7 @@ export default function Home() {
       {/* Banner de inscripción */}
       <section
         id="inscripcion"
-        className="bg-gradient-to-r from-[#6D28D9] via-[#7C3AED] to-[#6D28D9] px-5 py-10 text-center shadow-2xl lg:py-14"
+        className="bg-gradient-to-r from-[#6B2CF5] via-[#4318A8] to-[#2B1068] px-5 py-10 text-center shadow-2xl lg:py-14"
       >
         <div className="mx-auto max-w-xl lg:max-w-3xl">
           <h2 className="text-2xl font-black text-white sm:text-3xl">
